@@ -3,6 +3,8 @@
  * is 1 by default. A negative `step` counts down, and a `step` of 0 throws a
  * RangeError, and so does a `from`, `to`, or `step` that's NaN. If `to` is
  * not passed, the iterator will be infinite.
+ * Infinite `from` or `step` values throw a RangeError.
+ * An infinite `to` is allowed.
  */
 export const range: (from: number, to?: number, step?: number) => IteratorObject<number, undefined, unknown>;
 
