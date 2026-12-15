@@ -12,6 +12,9 @@ export const range = (from, to, step = 1) => {
   if (Number.isNaN(from) || Number.isNaN(to) || Number.isNaN(step)) {
     throw RangeError("`from`, `to`, and `step` can't be NaN");
   }
+  if (!Number.isFinite(from) || !Number.isFinite(step)) {
+    throw RangeError("`from` and `step` must be finite");
+  }
   if (step === 0) {
     throw RangeError("`step` can't be 0");
   }
