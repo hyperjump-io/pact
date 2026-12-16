@@ -1051,6 +1051,25 @@ describe("zip", () => {
 });
 
 describe("zipKeyed", () => {
+  test("reads each enumerable getter only once", () => {
+    let reads = 0;
+    const result = zipKeyed({
+      get n() {
+        return [++reads];
+      }
+    });
+
+    expect([...result]).to.eql([{ n: 1 }]);
+    expect(reads).to.equal(1);
+  });
+
+  test("preserves enumerable symbol keys", () => {
+    const key = Symbol("n");
+    const result = zipKeyed({ [key]: [1, 2] });
+
+    expect([...result]).to.eql([{ [key]: 1 }, { [key]: 2 }]);
+  });
+
   test("yields objects with the same keys", () => {
     const result = zipKeyed({ n: [1, 2], s: ["a", "b"] });
     expect([...result]).to.eql([{ n: 1, s: "a" }, { n: 2, s: "b" }]);
@@ -1148,6 +1167,18 @@ describe("Async.zip", () => {
 });
 
 describe("Async.zipKeyed", () => {
+  test("reads each enumerable getter only once", async () => {
+    let reads = 0;
+    const result = Async.zipKeyed({
+      get n() {
+        return [++reads];
+      }
+    });
+
+    expect(await Async.toArray(result)).to.eql([{ n: 1 }]);
+    expect(reads).to.equal(1);
+  });
+
   test("yields objects with the same keys", async () => {
     const result = Async.zipKeyed({ n: [1, 2], s: asyncClosable(["a", "b"]) });
     expect(await Async.toArray(result)).to.eql([{ n: 1, s: "a" }, { n: 2, s: "b" }]);
