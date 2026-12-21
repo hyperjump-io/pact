@@ -53,7 +53,7 @@
     "@vitest/coverage-v8": "*",
     "oxlint": "*",
     "oxlint-tsgolint": "*",
-    "typescript": "*",
+    "typescript": "~7.0.2",
     "vitest": "*"
   }
 }
