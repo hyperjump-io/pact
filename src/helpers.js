@@ -51,10 +51,20 @@ export const zipInputs = (iterables, options) => {
  */
 export const zipKeyedInputs = (iterables, options) => {
   const { mode, padding } = zipOptions(options);
-  const keys = Reflect.ownKeys(iterables).filter((key) => {
-    return Object.prototype.propertyIsEnumerable.call(iterables, key) && iterables[key] !== undefined;
-  });
-  const values = keys.map((key) => iterables[key]);
+  /** @type PropertyKey[] */
+  const keys = [];
+  /** @type unknown[] */
+  const values = [];
+
+  for (const key of Reflect.ownKeys(iterables)) {
+    if (Object.prototype.propertyIsEnumerable.call(iterables, key)) {
+      const value = iterables[key];
+      if (value !== undefined) {
+        keys.push(key);
+        values.push(value);
+      }
+    }
+  }
 
   return { mode, keys, values, padding: mode === "longest" && padding !== undefined ? keys.map((key) => (/** @type Record<PropertyKey, unknown> */ (padding))[key]) : [] };
 };
