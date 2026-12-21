@@ -881,6 +881,22 @@ describe("range", () => {
     expect([...result]).to.eql([]);
   });
 
+  test.each([Infinity, -Infinity])("a start of %s throws", (from) => {
+    expect(() => range(from)).to.throw(RangeError);
+  });
+
+  test.each([Infinity, -Infinity])("a step of %s throws", (step) => {
+    expect(() => range(0, 10, step)).to.throw(RangeError);
+  });
+
+  test("a positive infinite end is allowed", () => {
+    expect([...take(3)(range(1, Infinity))]).to.eql([1, 2, 3]);
+  });
+
+  test("a negative infinite end is allowed", () => {
+    expect([...take(3)(range(1, -Infinity, -1))]).to.eql([1, 0, -1]);
+  });
+
   test("a step of 0 throws", () => {
     expect(() => [...range(0, 10, 0)]).to.throw(RangeError);
   });
