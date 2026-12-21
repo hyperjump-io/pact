@@ -1,6 +1,6 @@
 {
   "name": "@hyperjump/pact",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Higher order functions for iterators and async iterators",
   "keywords": [
     "Hyperjump",
