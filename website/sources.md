@@ -7,10 +7,10 @@ spread across several.
 ## `range`
 
 Yields numbers from `from` up to but not including `to`. It counts by
-`step`, which is 1 by default. Without `to`, it never ends. A negative
-`step` counts down. A `step` of 0 throws a `RangeError`, and so does a
-`from`, `to`, or `step` that's `NaN`. Infinite `from` or `step`
-values throw a `RangeError`. An infinite `to` is allowed.
+`step`, which is 1 by default. A negative `step` counts down. Without
+`to`, it never ends. `to` can be `Infinity` or `-Infinity`, but `from`
+and `step` have to be finite. It throws a `RangeError` if they aren't, if
+`step` is 0, or if any argument is `NaN`.
 
 ```typescript
 import * as Pact from "@hyperjump/pact";
