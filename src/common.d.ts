@@ -1,8 +1,9 @@
 /**
  * Yields numbers starting from `from` until `to`, counting by `step`, which
- * is 1 by default. A negative `step` counts down, and a `step` of 0 throws a
- * RangeError, and so does a `from`, `to`, or `step` that's NaN. If `to` is
- * not passed, the iterator will be infinite.
+ * is 1 by default. A negative `step` counts down. If `to` is not passed, the
+ * iterator will be infinite. `to` can be Infinity or -Infinity, but `from` and
+ * `step` have to be finite. Throws a RangeError if they aren't, if `step` is
+ * 0, or if any argument is NaN.
  */
 export const range: (from: number, to?: number, step?: number) => IteratorObject<number, undefined, unknown>;
 
